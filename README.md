@@ -14,6 +14,60 @@ My solution is a smart mapping system that automatically converts data to whatev
 
 ## How It Works
 
+### System Architecture
+
+```mermaid
+graph TD
+    subgraph Frontend Layer
+        direction LR
+        UI[Patient Data Form] --> |Submit| API
+    end
+
+    subgraph Backend Layer
+        API[API Gateway] --> |Validate Request| VALID[Validation Service]
+        VALID --> |On Success| MAP[EHR Mapping Service]
+    end
+
+    subgraph Core Services
+        MAP --> |Uses| CONFIG[Configuration<br/>ehrMappings.json]
+        MAP --> |Create Transaction| TRANS[Transaction Management]
+
+        %% Error Handling can be shown as a dependency of multiple services
+        subgraph Error Handling
+            ERROR[Error Service]
+        end
+        MAP --> |On Failure| ERROR
+        VALID --> |On Failure| ERROR
+    end
+
+    subgraph Target EHR Systems
+        direction LR
+        TRANS --> |Send Data| ATHENA[Athena EHR]
+        TRANS --> |Send Data| ALLSCRIPTS[Allscripts EHR]
+    end
+
+    %% Testing is shown as interacting with the main layers
+    subgraph Testing Infrastructure
+        VITEST[Vitest] --> Frontend
+        JEST[Jest] --> Backend
+        E2E[E2E Tests] --> Frontend
+        E2E --> Backend
+    end
+
+    %% Style Definitions
+    classDef frontend fill:#e1f5fe,stroke:#01579b,stroke-width:2px
+    classDef backend fill:#f3e5f5,stroke:#4a148c,stroke-width:2px
+    classDef services fill:#e8f5e9,stroke:#1b5e20,stroke-width:2px
+    classDef external fill:#f1f8e9,stroke:#33691e,stroke-width:2px
+    classDef testing fill:#fce4ec,stroke:#880e4f,stroke-width:2px
+
+    class UI,Frontend frontend
+    class API,VALID,Backend backend
+    class MAP,CONFIG,TRANS,ERROR,Core,Services services
+    class ATHENA,ALLSCRIPTS,Target,EHR,Systems external
+    class VITEST,JEST,E2E,Testing,Infrastructure testing
+```
+
 ### Backend (Node.js + Express + TypeScript)
 - **Data Mapping**: Transforms patient data to match any EHR's expected format
 - **Configuration-Driven**: All EHR mappings stored in a JSON file - add new EHRs by updating config
