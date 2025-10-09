@@ -1,7 +1,8 @@
 {
-  "name": "frontend",
+  "name": "ehr-integration-frontend",
+  "version": "1.0.0",
+  "description": "EHR Integration Frontend - A React-based interface for submitting patient data to multiple EHR systems",
   "private": true,
-  "version": "0.0.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -13,6 +14,28 @@
     "test:coverage": "vitest --coverage",
     "test:run": "vitest run"
   },
+  "keywords": [
+    "ehr",
+    "healthcare",
+    "react",
+    "typescript",
+    "electronic-health-records",
+    "frontend"
+  ],
+  "author": {
+    "name": "Matheus Abrahão",
+    "email": "contato.matheusabrahao@gmail.com",
+    "url": "https://github.com/abrahao-dev"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/abrahao-dev/ehr-integration.git"
+  },
+  "bugs": {
+    "url": "https://github.com/abrahao-dev/ehr-integration/issues"
+  },
+  "homepage": "https://github.com/abrahao-dev/ehr-integration#readme",
+  "license": "MIT",
   "dependencies": {
     "@types/axios": "^0.9.36",
     "axios": "^1.11.0",
